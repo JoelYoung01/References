@@ -33,15 +33,16 @@ description: >
 
 1. **Spawn** ≥5 readonly subagents per [subagent roster](references/subagent-roster.md). Each reviews the current diff — **no edits**.
 2. **Wait** until every spawned review subagent has completed. Do not aggregate, triage, or fix until all results are in — partial batches skew consensus ranking.
-3. **Aggregate** all findings. Issues flagged by multiple reviewers rank higher.
-4. **Triage** per [triage heuristics](references/triage-heuristics.md): attempt to disprove each finding; weigh against change scope and project context.
-5. **Fix** triaged items. Use one subagent per independent fix chunk when context is tight.
+3. **Aggregate** all findings. Record which reviewer roles flagged each issue; multi-flag consensus ranks higher.
+4. **Triage** per [triage heuristics](references/triage-heuristics.md): disprove when possible; bucket each finding into Fixed / Non-issues / Optional (deferred) / Needs sign-off. Explicit user/plan requirements beat reviewer UX preferences.
+5. **Fix** only the Fixed bucket. Never auto-apply Needs sign-off. Use one subagent per independent fix chunk when context is tight.
 6. **Loop** until convergence (below).
 
 ## Convergence — stop when
 
-- Suggested changes are out of scope, negligible, or contradictory noise.
+- Suggested changes are out of scope, negligible, or contradictory noise (bucket as **Optional** / **Non-issues** in the report).
 - Reviewers disagree on fixes and have shifted to unhelpful nitpicks.
+- Remaining findings only re-litigate product/UX decisions — do **not** silently drop them; put them under **Needs sign-off** and stop.
 
 ## Validation
 
