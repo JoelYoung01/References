@@ -53,7 +53,7 @@ Findings that are plausible and actionable but must not be auto-applied: product
 | Section | Put here when… | Do not put here… |
 |---------|----------------|------------------|
 | **Fixed** | Coordinating agent confirmed and applied the fix | Nitpicks that should never have been implemented |
-| **Non-issues** | Finding was disproved or reviewers lacked project/user context | Anything still worth doing later |
+| **Non-issues** | Finding was disproved, reviewers lacked project/user context, **or** finding undoes a locked product/UX decision | Anything still worth doing later, or undecided product questions (those go in Needs sign-off) |
 | **Optional (deferred)** | Valid, low-risk, agent could implement, but chose not to for scope/relevance | Product or behavior questions that need a human call |
 | **Needs sign-off** | Doing it would change product intent, user-visible behavior, or requires deeper direction | Pure false positives (those go in Non-issues) |
 
@@ -89,6 +89,8 @@ Reviewed auth middleware changes across 2 iterations (5 subagents each).
 |---------|------------|------------|
 | Missing CSRF token on logout JSON endpoint | API uses bearer cookies + same-site; project deliberately omits CSRF on this route | Security |
 | `parseToken` should be extracted to shared util | Already shared via `token-utils.ts`; reviewer missed existing helper | Architecture |
+| Always-visible edit affordance next to group chips | Reviewers preferred discoverability/touch; user locked hover-only pencil for this UI | UX / data, Architecture |
+| Em dash placeholder in empty Groups cells | Reviewers preferred table consistency; user locked blank empty cells | UX / data |
 
 ## Optional (deferred)
 

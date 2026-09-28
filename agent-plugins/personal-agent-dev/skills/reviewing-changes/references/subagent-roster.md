@@ -19,7 +19,7 @@ Pick at least three from this list (adjust to the change):
 | **Tests** | Missing coverage for new behavior, brittle assertions, tests that don't exercise the failure path |
 | **Contracts** | API shape, DTO mismatches, breaking changes, error response consistency |
 | **Integration** | External service calls, config, migrations, backwards compatibility |
-| **UX / data** | User-visible regressions, date/time handling, duplicate or stale UI state |
+| **UX / data** | User-visible regressions, date/time handling, duplicate or stale UI state. Findings that conflict with stated acceptance criteria should be labeled **preference / alternative**, not "must fix." |
 | **Dead code & cleanup** | Unused or unreachable code, redundancy, and refactor debt introduced or surfaced by the change — see profile below |
 
 ## Dead code & cleanup profile
@@ -72,12 +72,13 @@ Use when the diff adds, removes, renames, or materially edits behavior. Instruct
 Review ONLY — do not edit files.
 
 Scope: [brief summary of what changed]
-Focus: [role from table above; for Dead code & cleanup, include "search the repo for orphans, duplication, and bloat in touched files"]
+Focus: [role from table above; for Dead code & cleanup, include "search the repo for orphans, duplication, and bloat in touched files"; for UX / data, include "label conflicts with stated acceptance criteria as preference/alternative, not must-fix"]
 
 Return:
 - Critical (must fix before ship)
 - Important (should fix in this change)
 - Minor (optional / out of scope)
+- Preference / alternative (conflicts with locked product/UX — describe, do not escalate to must-fix)
 - No issues found
 
 For each finding: file/location, what's wrong, why it matters, suggested fix (describe only).
@@ -87,5 +88,6 @@ For each finding: file/location, what's wrong, why it matters, suggested fix (de
 
 - Fewer than five reviewers — misses blind spots the loop is designed to catch.
 - Continuing before all review subagents finish — partial results skew multi-reviewer ranking; wait for every spawned reviewer before aggregate/triage/fix.
+- Treating multi-reviewer UX consensus as a must-fix when it undoes a locked product decision — preferences stay preferences; triage keeps the requirement.
 - Subagents that fix issues — causes duplicate/conflicting edits across agents.
 - All reviewers with the same focus — repetition without breadth.
