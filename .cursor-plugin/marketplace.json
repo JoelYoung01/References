@@ -12,7 +12,7 @@
       "name": "personal-agent-dev",
       "source": "personal-agent-dev",
       "description": "Personal agent development skills: pre-ship code review, git work-tree cleanup, log diagnosis, and token-efficient caveman communication.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "joelyoung01"
       },

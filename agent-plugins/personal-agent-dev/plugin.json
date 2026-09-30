@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "joelyoung01.personal-agent-dev",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Personal agent development skills: pre-ship code review, git work-tree cleanup, log diagnosis, and token-efficient caveman communication.",
   "author": {
     "name": "joelyoung01"
